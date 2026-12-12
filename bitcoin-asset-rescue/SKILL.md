@@ -44,6 +44,8 @@ For standard single-signature wallets only. For multisig, custom scripts, missin
 6. If a known address is missing, open **Settings → Advanced → Gap Limit**. Raise it enough to cover the largest known unused stretch plus a margin. Choose **Close → Apply**, reconnect to the trusted server and wait for history to finish. For example, a known index 150 after a long gap may need a limit of 200. This is an example, not a universal setting. Check the actual address appears. Repeat for each account and both branches. More address lookahead cannot discover another account or seed.
 7. Review **Transactions** and **UTXOs**. Match every expected receive and change address and each proposed signing input before starting a long hardware signing session. If an address is still missing, stop. Check sync, server coverage, script, path, account and device. Don't sign a partial set and assume it covers the rest.
 
+**Prove coverage before you ask for a signature.** Build two local lists. First, list every known deposit, change output and proposed input from the original apps and records. Second, list what Sparrow found after syncing. Match full scripts and outpoints, not labels. For every difference, explain the spend or find the missing address. Confirm that each input belongs to the expected signer, including fee inputs. A watch-only match alone does not prove the device can sign. If the lists differ, report the gap. Never report “all accounts checked” based on the first wallet tab.
+
 ## 4. Record coverage before deciding
 
 Use one private row per account and branch:
@@ -54,7 +56,17 @@ Reconcile all pages of confirmed history and pending spends. Account for receive
 
 ## 5. Protect assets and verify receipt
 
-Read [the transfer checklist](references/transfer.md) with the holder before reviewing any draft. Start with one verified account. Separate inscriptions and rare sats, Runes, then plain BTC. Do not sacrifice unknown items for fees. Work from exact outputs, not collection names or prices. Require a new check after any edit. Never mark a batch received from signing, saving or broadcast alone.
+Read [the full transfer procedure](references/transfer.md) before classifying **any** coin as plain. Walk through it in order. The holder runs the checks locally. Never send their data to an explorer yourself.
+
+| Stage | Evidence the holder must check privately | If missing |
+|---|---|---|
+| Inventory | Both branches, complete history, live outspends, two synced indexes, all IDs, Rune units and sat ranges | Lock unknown coins, including fee candidates |
+| Draft | Ordered inputs and outputs, verified scripts, full protected values, Block 9 and other protected ranges, Rune allocation, plain fee budget | Reject the draft |
+| Signed | Every input signed, final bytes decoded and checked again, local validation | Do not submit |
+| Pending | Exact transaction seen, every input points to that spend, no conflicting report | Investigate, never auto-retry |
+| Mined | Matching block hash, confirmations, every asset verified at its new location, remainder reconciled | Report receipt unverified |
+
+Ask one question at each stage: “Did every check pass locally?” On “no” or “unsure”, explain the failed check and stop that batch. A different batch can proceed only with independently verified, disjoint inputs. Recheck after every edit. Move ordinary BTC last. Never infer safety from a gallery, a saved file or a fee estimate.
 
 Report only: **coverage checked, gaps remaining, immediate risk, next holder action**. No addresses, paths tied to a person, amounts or transaction IDs in shared reports. If blocked, name the missing evidence and stop. Never ask someone to send assets to you.
 

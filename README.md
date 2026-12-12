@@ -16,6 +16,10 @@
 2. **[Audit all accounts and addresses](bitcoin-asset-rescue/SKILL.md).** Match Xverse and Sparrow paths. Find receive and change addresses beyond unused gaps. Check every unspent coin. If there’s an unknown spend, don’t top up the suspect account. Contact Ledger through its official support site.
 3. **[Plan and check each transfer](bitcoin-asset-rescue/references/transfer.md).** Move protected assets first with an Ordinals-aware wallet to a fresh seed generated on updated hardware. Keep the old device intact. Verify each receiving address on the receiving hardware. Pay fees with verified plain BTC. Confirm the assets arrived before moving leftover BTC.
 
+**Before opening Send:** [Find assets with Bitcoin and Ordinals APIs](bitcoin-asset-rescue/references/transfer.md#inventory) · [Protect Block 9 and other rare sats](bitcoin-asset-rescue/references/transfer.md#ranges) · [Check which sats pay fees](bitcoin-asset-rescue/references/transfer.md#proof) · [Check confirmation and receipt](bitcoin-asset-rescue/references/transfer.md#receipt).
+
+This skill guides a human. It cannot prevent a wallet from changing a transaction. If you cannot verify every input, output and fee, **do not sign that draft**. No public API is private or guaranteed to be current.
+
 For ordinary BTC, Ledger’s minimum is a different Bitcoin account or a `bc1q` destination. The next address in the affected account is not enough. Do not assume a new Xverse account label means a different hardware account.
 
 ## Use or share
